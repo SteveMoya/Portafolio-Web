@@ -12,9 +12,11 @@ export interface Experience {
 	type: 'internship' | 'freelance' | 'contract' | 'full-time' | 'part-time';
 	externalLink?: string | string[];
 	logo?: string;
+	/** Set to false to keep an entry in the file without showing it on the site. */
+	visible?: boolean;
 }
 
-export const experiences: Experience[] = [
+const allExperiences: Experience[] = [
 	{
 		id: 'exp-1',
 		company: 'International Contact Center (ICC)',
@@ -45,6 +47,7 @@ export const experiences: Experience[] = [
 	},
 	{
 		id: 'exp-2',
+		visible: false,
 		company: 'Freelance Projects',
 		position: 'Full Stack Developer',
 		description:
@@ -70,6 +73,7 @@ export const experiences: Experience[] = [
 	},
 	{
 		id: 'exp-3',
+		visible: false,
 		company: 'AI & Data Analysis Project',
 		position: 'Machine Learning Developer',
 		description:
@@ -88,3 +92,5 @@ export const experiences: Experience[] = [
 		type: 'contract',
 	},
 ];
+
+export const experiences: Experience[] = allExperiences.filter((exp) => exp.visible !== false);

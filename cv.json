@@ -39,6 +39,12 @@
       "endDate": null,
       "phone": "+1(809) 290-9136",
       "summary": "Creo y gestiono campañas digitales efectivas para nuestros clientes. Analizo el rendimiento de las campañas y ajusto las estrategias según sea necesario para maximizar los resultados.",
+      "highlights": [
+        "Asistir a reuniones de seguimiento de la estrategia publicitaria",
+        "Gestionar solicitudes de proveedores e inventario",
+        "Realizar análisis de mercado y de la competencia para identificar oportunidades de crecimiento",
+        "Apoyar en los reportes y presupuestos mensuales y trimestrales"
+      ],
       "responsibilities": [
         "Gestionar los respaldos de los sitios web de nuestros clientes.",
         "Actualizar y mantener los sitios web de nuestros clientes con WordPress y otras plataformas de gestión de contenido.",
@@ -81,6 +87,12 @@
       "endDate": "2025-08-01",
       "phone": "+1(829) 762-2225",
       "summary": "Creo y gestiono campañas digitales efectivas para nuestros clientes. Analizo el rendimiento de las campañas y ajusto las estrategias según sea necesario para maximizar los resultados.",
+      "highlights": [
+        "Asistir a reuniones de seguimiento de la estrategia publicitaria",
+        "Gestionar solicitudes de proveedores e inventario",
+        "Realizar análisis de mercado y de la competencia para identificar oportunidades de crecimiento",
+        "Apoyar en los reportes y presupuestos mensuales y trimestrales"
+      ],
       "responsibilities": [
         "Desarrollar estrategias de marketing digital para nuestros clientes.",
         "Gestionar campañas publicitarias con proveedores.",
@@ -100,6 +112,7 @@
         "Análisis de Datos",
         "Microsoft Office",
         "Canva",
+        "SAP",
         "Marketing Digital",
         "Órdenes de Compra",
         "Inventario",
@@ -117,6 +130,16 @@
       "studyType": "Licenciatura",
       "startDate": "2020-09-01",
       "endDate": null,
+      "score": "",
+      "courses": []
+    },
+    {
+      "institution": "INFOTEP",
+      "url": "https://teorema.com.do",
+      "area": "Técnico en Inteligencia Artificial y Análisis de Datos (impartido por Teorema)",
+      "studyType": "Técnico",
+      "startDate": "2025-01-01",
+      "endDate": "2026-12-31",
       "score": "",
       "courses": []
     }

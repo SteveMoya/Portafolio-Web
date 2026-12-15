@@ -9,11 +9,14 @@ export interface Education {
 	gpa?: string;
 	activities?: string[];
 	achievements?: string[];
+	/** Set to false to keep an entry in the file without showing it on the site. */
+	visible?: boolean;
 }
 
-export const education: Education[] = [
+const allEducation: Education[] = [
 	{
 		id: 'edu-1',
+		visible: false,
 		institution: 'Instituto de Educación Superior (Universidad)',
 		degree: 'Licenciatura',
 		major: 'Informática / Ingeniería de Sistemas',
@@ -33,6 +36,7 @@ export const education: Education[] = [
 	},
 	{
 		id: 'edu-2',
+		visible: false,
 		institution: 'Instituto Técnico Profesional',
 		degree: 'Diplomado',
 		major: 'Marketing Digital y Publicidad',
@@ -47,6 +51,7 @@ export const education: Education[] = [
 	},
 	{
 		id: 'edu-3',
+		visible: false,
 		institution: 'Plataformas Online',
 		degree: 'Certificaciones',
 		major: 'Tecnología y Desarrollo',
@@ -59,3 +64,5 @@ export const education: Education[] = [
 		],
 	},
 ];
+
+export const education: Education[] = allEducation.filter((item) => item.visible !== false);

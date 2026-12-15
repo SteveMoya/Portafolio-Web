@@ -50,7 +50,7 @@ const SKILLS_ICONS: Record<string, any> = {
 ---
 <Section className={`${Astro.props.className} section-animate`} title="Experiencia">
   <ul class="flex flex-col">
-    {work.map(({ name, startDate, endDate, position, summary, responsibilities, achievements, url, skills, location, location_type }) => {
+    {work.map(({ name, startDate, endDate, position, summary, highlights, responsibilities, achievements, url, skills, location, location_type }) => {
       const startYear = new Date(startDate).getFullYear()
       const endYear = endDate != null ? new Date(endDate).getFullYear() : "Actualidad"
 
@@ -101,8 +101,18 @@ const SKILLS_ICONS: Record<string, any> = {
                   </div>
                 )}
 
-                {(responsibilities || achievements) &&  (
+                {(highlights || responsibilities || achievements) &&  (
                 <div class="md:after:from-skin-fill dark:md:after:to-skin-fill/0  flex relative flex-col max-sm:!h-auto print:!h-auto gap-4 print:gap-2 md:after:bg-gradient-to-t md:after:absolute md:after:bottom-0 md:after:w-full print:after:hidden md:after:h-12 md:after:content-[''] " :class="expanded ? 'after:hidden' : ''" x-show="expanded" x-collapse.min.50px>
+                {highlights && (
+                  <div class="flex flex-col gap-1">
+                    <h4 class="font-bold">Highlights:</h4>
+                    <ul class="text-skin-muted [&>li]:ml-4 flex list-disc flex-col gap-2">
+                      {highlights.map(highlight => (
+                        <li>{highlight}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
                 {responsibilities && (
                   <div class="flex flex-col gap-1">
                     <h4 class="font-bold">Responsibilities:</h4>
