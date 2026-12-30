@@ -85,7 +85,7 @@ Portafolio personal y CV interactivo desarrollado con Astro. Presenta mi experie
 ### Prerrequisitos
 
 - Node.js 18.0 o superior
-- pnpm (recomendado) o npm
+- [Bun](https://bun.sh) (gestor de paquetes del proyecto; `bun.lock` es el lockfile versionado)
 
 ### Pasos de instalación
 
@@ -97,19 +97,25 @@ cd Portafolio-Web
 
 2. **Instalar dependencias**
 ```bash
-pnpm install
-# o
-npm install
+bun install
 ```
 
-3. **Configurar variables de entorno**
+> Usa `bun`, no `pnpm` ni `npm`: instalarlos con otro gestor puede regenerar un lockfile que no coincide con `bun.lock`.
+
+3. **Iniciar el servidor de desarrollo**
+```bash
+bun dev      # con TinaCMS (http://localhost:4321/admin)
+bun start    # sin TinaCMS
+```
+
+4. **Configurar variables de entorno**
 
 El sitio está configurado en `astro.config.mjs`. Actualiza la URL:
 ```javascript
 site: 'https://tu-dominio.com'
 ```
 
-4. **Personalizar tu CV**
+5. **Personalizar tu CV**
 
 Edita el archivo `cv.json` con tu información:
 ```json
@@ -127,7 +133,7 @@ Edita el archivo `cv.json` con tu información:
 }
 ```
 
-5. **Personalizar colores**
+6. **Personalizar colores**
 
 Edita `src/styles/global.css` para cambiar los colores del tema:
 ```css
