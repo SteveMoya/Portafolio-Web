@@ -1,0 +1,56 @@
+---
+title: Cómo arreglé mi sitio para los rastreadores de IA
+description: Mi robots.txt bloqueaba 22 rastreadores y dos archivos daban 404. Lo que medí, lo que cambié y lo que ese cambio no garantiza.
+pubDate: 2027-01-01T00:00:00.000Z
+heroImage: /src/assets/blog/rastreadores-ia.webp
+category: Tecnologia
+tags:
+  - SEO
+  - IA
+  - robots.txt
+  - llms.txt
+draft: true
+---
+
+Medí mi propio sitio y encontré una contradicción: publicaba un `llms.txt` para ayudar a los asistentes de IA y, a la vez, mi `robots.txt` bloqueaba por completo a 22 rastreadores, entre ellos ClaudeBot, anthropic-ai, CCBot y Applebot-Extended.
+
+## El antes (medido el 1 de enero de 2027)
+
+| Dirección | Respuesta |
+| --- | --- |
+| `/robots.txt` | 200, con 22 bots bloqueados |
+| `/llms.txt` | 200 |
+| `/llms-full.txt` | 404 |
+| `/index.md` | 404 |
+
+La página principal pesaba 222 KB de HTML.
+
+## Por qué los bloqueaba
+
+En su momento el sitio recibía muchísimo tráfico de peticiones y bots, y los bloqueé. Después empecé a trabajar el sitio para aparecer en las respuestas de los asistentes (GEO), y aquella regla quedó ahí, contradiciendo lo nuevo.
+
+## Qué cambié
+
+1. **`robots.txt`:** quité los bloqueos por bot. Todos los rastreadores pueden entrar.
+2. **`/index.md`:** una versión en Markdown de la portada, con enlaces a las secciones y a los artículos.
+3. **`/llms-full.txt`:** el texto completo de los artículos publicados, generado en cada build.
+4. **`/llms.txt`:** ahora enlaza a las dos versiones en texto.
+
+Los tres archivos se generan desde el contenido del blog, así no se quedan desactualizados.
+
+## Compruébalo en tu sitio
+
+```sh
+curl -s https://tu-sitio.com/robots.txt
+for p in llms.txt llms-full.txt index.md; do
+  curl -s -o /dev/null -w "$p %{http_code}\n" https://tu-sitio.com/$p
+done
+```
+
+`200` significa que el archivo existe; `404`, que no.
+
+## Lo que esto no garantiza
+
+- Que un archivo exista no significa que algún sistema lo lea. Lo único que puedo medir es que está y responde.
+- Permitir un bot no asegura que un asistente cite tu sitio.
+- Permitir todo tiene un costo: algunos rastreadores recolectan para entrenar modelos, no para enviarte visitas. Es mi decisión para mi sitio. Antes de copiarla, revisa en la documentación de cada empresa para qué usa su bot y decide uno por uno.
