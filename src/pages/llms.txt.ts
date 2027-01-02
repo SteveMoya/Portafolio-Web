@@ -18,6 +18,11 @@ Steve Moya trabaja actualmente como Junior WebMaster en el Departamento de Marke
 - [Portafolio](${base}/portafolio): Proyectos de desarrollo web, diseño y fotografía.
 - [Blog](${base}/blog): Artículos sobre marketing digital y tecnología.
 
+## Versiones en texto
+
+- [Inicio en Markdown](${base}/index.md)
+- [Blog completo en Markdown](${base}/llms-full.txt)
+
 ## Contacto
 
 - LinkedIn: https://www.linkedin.com/in/steve-moya-cepeda/

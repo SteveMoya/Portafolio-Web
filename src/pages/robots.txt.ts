@@ -1,56 +1,13 @@
 import type { APIRoute } from 'astro';
 
+// Every crawler is allowed, AI crawlers included (owner's decision, 2027-01):
+// visibility in assistants is worth more to this site than blocking training bots.
 const robotsTxt = `
 User-agent: *
 Allow: /
 Disallow: /404.html
 Disallow: /500.html
 Disallow: /favicon.ico
-
-User-agent: Amazonbot
-Disallow: /
-User-agent: anthropic-ai
-Disallow: /
-User-agent: Applebot-Extended
-Disallow: /
-User-agent: AwarioRssBot
-Disallow: /
-User-agent: AwarioSmartBot
-Disallow: /
-User-agent: Bytespider
-Disallow: /
-User-agent: CCBot
-Disallow: /
-User-agent: ClaudeBot
-Disallow: /
-User-agent: Claude-Web
-Disallow: /
-User-agent: cohere-ai
-Disallow: /
-User-agent: DataForSeoBot
-Disallow: /
-User-agent: Diffbot
-Disallow: /
-User-agent: FacebookBot
-Disallow: /
-User-agent: magpie-crawler
-Disallow: /
-User-agent: NewsNow
-Disallow: /
-User-agent: news-please
-Disallow: /
-User-agent: omgili
-Disallow: /
-User-agent: omgilibot
-Disallow: /
-User-agent: peer39_crawler
-Disallow: /
-User-agent: peer39_crawler/1.0
-Disallow: /
-User-agent: Scrapy
-Disallow: /
-User-agent: TurnitinBot
-Disallow: /
 
 Host: ${new URL(import.meta.env.SITE).host}
 
